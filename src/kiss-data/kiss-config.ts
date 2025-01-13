@@ -1,3 +1,4 @@
+import { KissUpgradableData } from "./kiss-upgradable-data.js";
 
 
 export class KissConfig {
@@ -19,5 +20,5 @@ export class KissConfig {
      * 
      * @param src The source object to migrate
      */
-    static globalMigrate: ((args)=>any) | undefined = undefined
+    static globalMigrate: ((dataObj:KissUpgradableData, src:any)=>any) | undefined = undefined
 }
