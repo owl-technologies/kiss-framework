@@ -15,7 +15,7 @@ export { allKeys } from "./utils/allKeys.js";
 export { assert } from "./utils/assert.js";
 export { colors } from "./utils/colors.js";
 export { isClass } from "./utils/is-class.js";
-export { isConstructor } from "./utils/is-constructor.js";
-export { describe, expect, it, test } from "./utils/not-jest.js";
+export { AnyConstructor, isConstructor } from "./utils/is-constructor.js";
+export { beforeEach, describe, expect, it, test } from "./utils/not-jest.js";
 export { metadata } from "./utils/reflect-metadata.js";
 

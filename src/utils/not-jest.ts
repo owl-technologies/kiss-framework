@@ -8,18 +8,24 @@ interface Test {
 }
 
 let currentDescribe = '';
-
 const tests: Record<string, Test[]> = {};
+const beforeEachFns: Record<string, TestFn> = {};
 
 export function describe(name: string, fn: () => void) {
   currentDescribe = name;
   tests[currentDescribe] = [];
+  // beforeEachFns[currentDescribe] = undefined;
   fn();
   currentDescribe = '';
   runTests();
 }
 
-
+export function beforeEach(fn: TestFn) {
+  if (!currentDescribe) {
+    throw new Error('beforeEach must be called within a describe block');
+  }
+  beforeEachFns[currentDescribe] = fn;
+}
 
 export function it(name: string, fn: TestFn) {
   if (!currentDescribe) {
@@ -33,8 +39,10 @@ export const test = it
 export async function runTests() {
   for (const describeName in tests) {
     console.log(`\n${colors.yellow(describeName)}`);
+    const beforeEachFn = beforeEachFns[describeName];
     for (const test of tests[describeName]) {
       try {
+        if (beforeEachFn) await beforeEachFn();
         await test.fn();
         console.log(colors.green('    ✓ ') + test.name);
       } catch (error) {
