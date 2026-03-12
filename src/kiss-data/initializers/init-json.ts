@@ -4,6 +4,16 @@ import { isConstructor } from "../../utils/is-constructor.js";
 import { Constructor, ConstructorOrFunction } from "../decorators/types.js";
 import { FIELD_METADATA, KissSerializableData } from "../kiss-serializable-data.js";
 
+/**
+ * Initializes a decorated field from `this.src` when the source object contains
+ * a property with the same name.
+ *
+ * The optional `transform` may be a constructor or a mapping function and is
+ * applied only once during instance initialization.
+ *
+ * @param transform Maps the raw JSON value to the field value.
+ * @returns A field decorator initializer that lazily reads from `this.src`.
+ */
 export function InitJson<T extends KissSerializableData, V>(
     transform: ConstructorOrFunction<V> = (data: any) => data as V
 ) {
@@ -46,6 +56,13 @@ export function InitJson<T extends KissSerializableData, V>(
 }
 
 
+/**
+ * Initializes an accessor-backed property from `this.src` using the provided
+ * constructor or mapping function.
+ *
+ * @param transform Maps the raw JSON value to the accessor value.
+ * @returns An accessor decorator result that initializes the value once.
+ */
 export function GetSetJson<T extends KissSerializableData, V>(
     transform: ConstructorOrFunction<V> = (data: any) => data as V
 ) {
@@ -88,6 +105,13 @@ export function GetSetJson<T extends KissSerializableData, V>(
 }
 
 
+/**
+ * Initializes an array field from `this.src` and maps each element with the
+ * provided constructor or transform function.
+ *
+ * @param transform Maps each array element from JSON to the target type.
+ * @returns A field decorator initializer for array properties.
+ */
 export function InitJsonArray<T extends KissSerializableData, V>(
     transform: ConstructorOrFunction<V> = (data: any) => data as V
 ) {
@@ -123,6 +147,13 @@ export function InitJsonArray<T extends KissSerializableData, V>(
     }
 }
 
+/**
+ * Initializes an accessor-backed array from `this.src` and maps each element
+ * with the provided constructor or transform function.
+ *
+ * @param transform Maps each array element from JSON to the target type.
+ * @returns An accessor decorator result for array properties.
+ */
 export function GetSetJsonArray<T extends KissSerializableData, V>(
     transform: ConstructorOrFunction<V> = (data: any) => data as V
 ) {
@@ -169,4 +200,3 @@ export function GetSetJsonArray<T extends KissSerializableData, V>(
         }
     }
 }
-

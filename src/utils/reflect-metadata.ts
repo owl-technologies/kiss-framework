@@ -14,6 +14,10 @@ import { isConstructor } from "./is-constructor.js";
 
 // export const SERIALIZE_METADATA = Symbol('SerializeMetadata');
 
+/**
+ * Minimal helper around `Symbol.metadata` for reading and writing decorator
+ * metadata across classes, instances, and decorator contexts.
+ */
 export const metadata = {
     get<OfType>(
         contextOrClass: DecoratorContext | Constructor<OfType> | Object,

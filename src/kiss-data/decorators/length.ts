@@ -1,6 +1,15 @@
 import { FIELD_METADATA, KissSerializableData } from "../kiss-serializable-data.js";
 
-
+/**
+ * Validates the `length` of a decorated value.
+ *
+ * Required properties without a `length` throw, while optional undefined values
+ * are ignored.
+ *
+ * @param min Minimum allowed length.
+ * @param max Maximum allowed length.
+ * @returns A field or accessor decorator that preserves the original property.
+ */
 export function Length(min: number, max: number) {
     return function <T extends KissSerializableData, V>(
         accessor: any | ClassAccessorDecoratorTarget<T, V>,
@@ -42,4 +51,3 @@ export function Length(min: number, max: number) {
         }
     }
 }
-

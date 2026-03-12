@@ -1,5 +1,11 @@
+/**
+ * Constructor type guard helper.
+ */
 export type AnyConstructor<T = any> = new (...args: any[]) => T;
 
+/**
+ * Detects whether the given function can be used with `new`.
+ */
 export function isConstructor<T = any>(fn: any): fn is AnyConstructor<T> {
     if (typeof fn !== 'function') return false;
 

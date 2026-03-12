@@ -1,3 +1,6 @@
+/**
+ * Public barrel exports for the `kiss-framework` package.
+ */
 export { IsNumber } from "./kiss-data/decorators/is-number.js";
 export { Length } from "./kiss-data/decorators/length.js";
 export { Max } from "./kiss-data/decorators/max.js";
@@ -18,4 +21,3 @@ export { isClass } from "./utils/is-class.js";
 export { AnyConstructor, isConstructor } from "./utils/is-constructor.js";
 export { beforeEach, describe, expect, it, test } from "./utils/not-jest.js";
 export { metadata } from "./utils/reflect-metadata.js";
-

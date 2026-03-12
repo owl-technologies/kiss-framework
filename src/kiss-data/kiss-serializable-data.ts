@@ -2,8 +2,14 @@
 import { allKeys } from "../utils/allKeys.js";
 
 
+/**
+ * Stores per-instance metadata for decorated fields.
+ */
 export const FIELD_METADATA = Symbol('FieldMetadata');
 
+/**
+ * Reserved metadata key for migration-related functionality.
+ */
 export const MIGRATE_METADATA = Symbol('MigrateMetadata');
 
 /**
@@ -25,6 +31,10 @@ export type FIELD_PROPERTIES = {
   optional?: boolean
 }
 
+/**
+ * Base class for JSON-backed data objects that use decorators to control
+ * initialization and serialization.
+ */
 export abstract class KissSerializableData<T = any> {
 
   /**

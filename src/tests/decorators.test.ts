@@ -1,3 +1,6 @@
+/**
+ * Verifies the field decorators used by `KissSerializableData`.
+ */
 import { InitJson, KissSerializableData, Length, Optional, Required, describe, expect, it } from "../index.js";
 
 const p1 = {

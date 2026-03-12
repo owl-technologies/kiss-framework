@@ -1,5 +1,13 @@
 import { KissSerializableData } from "../kiss-serializable-data.js";
 
+/**
+ * Validates that the decorated numeric value does not exceed the given maximum
+ * after initialization.
+ *
+ * @param max Highest allowed value.
+ * @returns A field or accessor decorator that keeps the original property
+ * behavior intact.
+ */
 export function Max(max: number) {
     return function <T extends KissSerializableData, V>(
         accessor: any | ClassAccessorDecoratorTarget<T, V>,

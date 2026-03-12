@@ -1,3 +1,6 @@
+/**
+ * Verifies metadata sharing across decorator kinds and instances.
+ */
 import { ConstructorOrFunction, assert, describe, expect, it, metadata } from "../index.js";
 
 // Lifecycle: AccessorDecorator -> MethodDecorator -> FieldDecorator -> ClassDecorator -> Fields Assignments -> Constructor -> Method Calls

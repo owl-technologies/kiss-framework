@@ -1,6 +1,11 @@
 import { KissSerializableData } from "../kiss-serializable-data.js"
 
-
+/**
+ * Validates that the decorated value is a number after initialization.
+ *
+ * @returns A field or accessor decorator that keeps the original property
+ * behavior intact.
+ */
 export function IsNumber() {
     return function <T extends KissSerializableData, V>(
         accessor: any | ClassAccessorDecoratorTarget<T, V>,

@@ -10,16 +10,39 @@ interface Test {
 let currentDescribe = '';
 const tests: Record<string, Test[]> = {};
 const beforeEachFns: Record<string, TestFn> = {};
+let testRunQueue = Promise.resolve();
 
+async function runSuite(describeName: string) {
+  console.log(`\n${colors.yellow(describeName)}`);
+  const beforeEachFn = beforeEachFns[describeName];
+  for (const test of tests[describeName]) {
+    try {
+      if (beforeEachFn) await beforeEachFn();
+      await test.fn();
+      console.log(colors.green('    ✓ ') + test.name);
+    } catch (error) {
+      console.error(colors.red('    ✗ ') + test.name);
+      console.error(colors.red((error as any).toString()));
+    }
+  }
+}
+
+/**
+ * Defines a test suite and executes its registered tests immediately.
+ */
 export function describe(name: string, fn: () => void) {
   currentDescribe = name;
   tests[currentDescribe] = [];
   // beforeEachFns[currentDescribe] = undefined;
   fn();
+  const describeName = currentDescribe;
   currentDescribe = '';
-  runTests();
+  testRunQueue = testRunQueue.then(() => runSuite(describeName));
 }
 
+/**
+ * Registers a setup callback for the current suite.
+ */
 export function beforeEach(fn: TestFn) {
   if (!currentDescribe) {
     throw new Error('beforeEach must be called within a describe block');
@@ -27,6 +50,9 @@ export function beforeEach(fn: TestFn) {
   beforeEachFns[currentDescribe] = fn;
 }
 
+/**
+ * Registers a test case in the current suite.
+ */
 export function it(name: string, fn: TestFn) {
   if (!currentDescribe) {
     throw new Error('it must be called within a describe block');
@@ -34,27 +60,23 @@ export function it(name: string, fn: TestFn) {
   tests[currentDescribe].push({ name, fn });
 }
 
+/**
+ * Alias for `it`.
+ */
 export const test = it
 
+/**
+ * Executes all registered test suites using the in-memory runner.
+ */
 export async function runTests() {
-  for (const describeName in tests) {
-    console.log(`\n${colors.yellow(describeName)}`);
-    const beforeEachFn = beforeEachFns[describeName];
-    for (const test of tests[describeName]) {
-      try {
-        if (beforeEachFn) await beforeEachFn();
-        await test.fn();
-        console.log(colors.green('    ✓ ') + test.name);
-      } catch (error) {
-        console.error(colors.red('    ✗ ') + test.name);
-        console.error(colors.red((error as any).toString()));
-      }
-    }
-  }
+  await testRunQueue;
 }
 
 
 
+/**
+ * Creates a minimal expectation API for the local test runner.
+ */
 export function expect(actual: any) {
   return {
     toBe(expected: any) {

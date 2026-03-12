@@ -1,6 +1,8 @@
 import { KissUpgradableData } from "./kiss-upgradable-data.js";
 
-
+/**
+ * Global configuration used by `KissUpgradableData`.
+ */
 export class KissConfig {
     /**
      * CURRENT_VERSION is used for configuration of KissUpgradablData

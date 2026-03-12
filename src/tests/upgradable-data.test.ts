@@ -1,3 +1,6 @@
+/**
+ * Covers serialization and migration behavior for versioned data objects.
+ */
 import { GetSetJson, InitJson, KissConfig, KissSerializableData, KissUpgradableData, Length, RegisterMigrate, Required, describe, expect, it } from "kiss-framework";
 
 // configure 2 as the current version

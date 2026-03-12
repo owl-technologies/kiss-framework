@@ -2,6 +2,14 @@ import { Constructor } from "kiss-framework";
 
 const SINGLETON_KEY = Symbol();
 
+/**
+ * Converts a class into a lazy singleton by caching the first constructed
+ * instance on the prototype.
+ *
+ * @param target Class being decorated.
+ * @returns A class decorator replacement that always returns the cached
+ * instance.
+ */
 export const Singleton = <T extends Constructor<any>>(target: T, context: ClassDecoratorContext) => {
   return class extends (target as Constructor<any>) {
       constructor(...args: any) {

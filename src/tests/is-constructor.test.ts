@@ -1,3 +1,6 @@
+/**
+ * Covers the constructor detection helper across common callable shapes.
+ */
 import { describe, expect, isConstructor, it } from "kiss-framework";
 
 describe("isConstructor", () => {

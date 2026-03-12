@@ -4,6 +4,10 @@
 //         // It's a class
 // }
 
+/**
+ * Detects whether the given value appears to be an instance of a class by
+ * inspecting its constructor string representation.
+ */
 export const isClass = (obj: any) => {
     const isPrototypeCtorClass = obj.constructor
         && obj.constructor.toString

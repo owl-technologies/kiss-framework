@@ -1,3 +1,7 @@
+/**
+ * Covers `allKeys()` behavior for inherited, enumerable, and accessor-based
+ * properties.
+ */
 import { allKeys, describe, expect, it } from "../index.js";
 
 class Parent {

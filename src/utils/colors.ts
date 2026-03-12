@@ -1,4 +1,6 @@
-
+/**
+ * Small ANSI color helper to colorize terminal output.
+ */
 export const colors = new (class {
     color = (code: number, ended = true, ...messages: any[]) =>
       `\x1b[${code}m${messages.join(" ")}${ended ? "\x1b[0m" : ""}`;

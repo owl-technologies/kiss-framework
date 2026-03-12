@@ -1,7 +1,10 @@
 import { isConstructor } from "../../utils/is-constructor.js";
 import { ConstructorOrFunction, TransformableLink } from "../decorators/types.js";
 
-
+/**
+ * Stores a JSON link value and lazily transforms it into a typed object on the
+ * first read.
+ */
 export class JSONLink<To> implements TransformableLink<To, any> {
 
     constructor(public link : any, public transform?: ConstructorOrFunction<To>) {

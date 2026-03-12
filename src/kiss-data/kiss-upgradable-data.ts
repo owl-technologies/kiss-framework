@@ -6,8 +6,15 @@ import { KissConfig } from "./kiss-config.js";
 import { FIELD_METADATA, KissSerializableData } from "./kiss-serializable-data.js";
 
 
+/**
+ * Metadata key used to store a registered migration method.
+ */
 export const MIGRATE_METADATA = Symbol('MigrateMetadata');
 
+/**
+ * Registers the decorated instance method as the migration function for a
+ * `KissUpgradableData` subclass.
+ */
 export function RegisterMigrate<This extends KissUpgradableData, F extends (this: This, from: any) => any>(method: F, context: ClassMethodDecoratorContext<This, F>) {
     // console.debug(`++++++ RegisterMigrate ${String(context.name)} ${method}`)
     const m = metadata.setFunction<F>(context, MIGRATE_METADATA, method);
@@ -16,6 +23,10 @@ export function RegisterMigrate<This extends KissUpgradableData, F extends (this
     // }
 }
 
+/**
+ * Base class for versioned JSON-backed data objects that can migrate old
+ * payloads to the current protocol version.
+ */
 export abstract class KissUpgradableData<T = any> extends KissSerializableData {
 
     /**  
