@@ -40,9 +40,9 @@ export abstract class KissUpgradableData<T = any> extends KissSerializableData {
     @Required()
     "protocol-version": number;
 
-    constructor(src) {
-        let  transform;
-        let pOrigVer = src['protocol-version'];
+    constructor(src, currentVersion = KissConfig.CURRENT_VERSION, readableVersions: readonly number[] = []) {
+        let transform;
+        let pOrigVer = src?.['protocol-version'];
         if (src) { // See if it is possible/necessary to migrate the data
             // try to parse protocol-version to number, convert to number only if it is there
             if (typeof pOrigVer === 'string') {
@@ -50,7 +50,7 @@ export abstract class KissUpgradableData<T = any> extends KissSerializableData {
             }
             // if protocol-version is below, pass a transform function to the KissSerializableData
             // that will transform the src before running class decorators that initialize the fields
-            if (pOrigVer < KissConfig.CURRENT_VERSION) {
+            if (pOrigVer < currentVersion && !readableVersions.includes(pOrigVer)) {
                 transform = (dis: any, src) => {
                     // try to migrate the data to the current version
                     const migrate = metadata.getFunction(dis, MIGRATE_METADATA);
@@ -77,12 +77,12 @@ export abstract class KissUpgradableData<T = any> extends KissSerializableData {
         // If globalMigrate is defined, call it to migrate the data to the current version.
         // Called function can besynchronous. globalMigrate() allows to update the data in 
         // the database or other storage that requires ab asynchronous call.
-        if (KissConfig.globalMigrate && src && src['protocol-version'] && pOrigVer && pOrigVer < KissConfig.CURRENT_VERSION){
+        if (KissConfig.globalMigrate && pOrigVer !== undefined && pOrigVer < currentVersion) {
             KissConfig.globalMigrate.apply(this, [this, src]);
         }
 
         // if the data is not upgraded to the CURRENT_VERSION, throw an error
-        if (!this.src || this.src['protocol-version'] !== KissConfig.CURRENT_VERSION) {
+        if (!this.src || (this.src['protocol-version'] !== currentVersion && !readableVersions.includes(this.src['protocol-version']))) {
             throw new Error(`Unsupported protocol version: ${JSON.stringify(this.src)}`);
         }
     }

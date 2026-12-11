@@ -124,6 +124,30 @@ describe('testing KissSerializableData and KissUpgradableData functionality', ()
     expect(testPerson['protocol-version']).toBe(KissConfig.CURRENT_VERSION);
   });
 
+  it('keeps explicitly readable legacy versions unchanged', () => {
+    const testPerson = new TestPerson({ ...authorJson, 'protocol-version': 1 }, KissConfig.CURRENT_VERSION, [1]);
+    expect(testPerson['protocol-version']).toBe(1);
+    expect(JSON.parse(JSON.stringify(testPerson))['protocol-version']).toBe(1);
+  });
+
+  it('runs global migration for readable legacy versions without changing their signed version', () => {
+    const previousGlobalMigrate = KissConfig.globalMigrate;
+    let migrationCalls = 0;
+    KissConfig.globalMigrate = (dataObj) => {
+      migrationCalls += 1;
+      expect(dataObj).toBeInstanceOf(TestPerson);
+    };
+
+    try {
+      const testPerson = new TestPerson({ ...authorJson, 'protocol-version': 1 }, KissConfig.CURRENT_VERSION, [1]);
+      expect(migrationCalls).toBe(1);
+      expect(testPerson['protocol-version']).toBe(1);
+      expect(JSON.parse(JSON.stringify(testPerson))['protocol-version']).toBe(1);
+    } finally {
+      KissConfig.globalMigrate = previousGlobalMigrate;
+    }
+  });
+
   it('TestAdmin that extends TestUser uses parents migrate method to update current version', () => {
     const adminJson = {
       ...authorJson,
